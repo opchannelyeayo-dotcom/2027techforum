@@ -2,54 +2,26 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 import './style.css';
 
-const speakers = [
-  { initials: 'LY', name: '?????', role: 'Neuralink Asia????????, topic: '?????????????, color: 'coral' },
-  { initials: 'JC', name: 'James Chen', role: 'Orbit Labs?????? & CEO', topic: '???????????, color: 'violet' },
-  { initials: 'MW', name: '?????, role: '?????????????????, topic: '????????????????, color: 'lime' },
-  { initials: 'AS', name: 'Ava Singh', role: 'GreenGrid?????????', topic: '??????????????', color: 'blue' },
-];
-
 const agenda = [
-  ['09:00', 'Registration & Future Coffee', '???????????????'],
-  ['10:00', 'Opening Keynote', '???????????????????????'],
-  ['11:30', 'Quantum Advantage', '????????????????????????'],
-  ['13:30', 'Space Economy 2030', '?????????????????????James Chen'],
-  ['15:00', 'Climate x Code', '????????????????Ava Singh'],
-  ['16:30', 'Closing: The Future Is Now', '??????????????],
+  ['09:00', 'Registration & Future Coffee', 'Meet, connect and start the day with ideas.'],
+  ['10:00', 'Opening Keynote', 'Defining the next decade with Lin Yi-Jun.'],
+  ['11:30', 'Quantum Advantage', 'How quantum computing rewrites industry rules.'],
+  ['13:30', 'Space Economy 2030', 'The next trillion-dollar market starts here.'],
+  ['15:00', 'Climate x Code', 'Designing zero-carbon cities with technology.'],
+  ['16:30', 'Closing: The Future Is Now', 'A shared manifesto for the next move.'],
 ];
-
+const speakers = [
+  ['LY', 'Lin Yi-Jun', 'Neuralink Asia / Research Director', 'Human + Machine', 'coral'],
+  ['JC', 'James Chen', 'Orbit Labs / Founder & CEO', 'Space Economy', 'violet'],
+  ['MW', 'Meng-Wei Wu', 'NTU / Quantum Computing Professor', 'Quantum Advantage', 'lime'],
+  ['AS', 'Ava Singh', 'GreenGrid / Chief Sustainability Officer', 'Climate x Code', 'blue'],
+];
 document.querySelector('#app').innerHTML = `
-  <nav class="navbar navbar-expand-lg fixed-top py-3" data-bs-theme="dark">
-    <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2" href="#top"><span class="brand-mark">??/span><span>2027<span class="brand-accent">/</span>FTF</span></a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="??????"><span class="navbar-toggler-icon"></span></button>
-      <div class="collapse navbar-collapse" id="navMenu"><div class="navbar-nav ms-auto gap-lg-4 text-center"><a class="nav-link" href="#agenda">Agenda</a><a class="nav-link" href="#speakers">Speakers</a><a class="nav-link" href="#info">Information</a><a class="nav-link" href="#contact">Contact</a></div><a class="btn btn-nav ms-lg-4 mt-3 mt-lg-0" href="#contact">?????? <span>??/span></a></div>
-    </div>
-  </nav>
-
-  <main id="top">
-    <section class="hero-section position-relative overflow-hidden">
-      <div class="orb orb-one"></div><div class="orb orb-two"></div><div class="grid-lines"></div>
-      <div class="container hero-content position-relative">
-        <div class="row align-items-center min-vh-100 py-5"><div class="col-lg-8">
-          <p class="eyebrow reveal"><span class="pulse-dot"></span> TAIPEI ? 18.06.2027 ? IN PERSON</p>
-          <h1 class="display-title reveal">?????br /><em>???</em>?????/h1>
-          <p class="hero-copy reveal">2027???????????????????????????????br class="d-none d-md-block" />??????????I ???????????????????????????/p>
-          <div class="d-flex flex-wrap gap-3 reveal"><a href="#contact" class="btn btn-primary btn-lg">????????? <span>??/span></a><a href="#agenda" class="btn btn-ghost btn-lg">?????? <span>??/span></a></div>
-          <div class="hero-meta reveal"><span>??????????????</span><span>??09:00 ??18:00</span><span>????? 800 ??/span></div>
-        </div><div class="col-lg-4 d-none d-lg-block"><div class="hero-orbit"><div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div><div class="orbit-core">27<small>???<br/>NOW</small></div><span class="orbit-label label-a">AI</span><span class="orbit-label label-b">Q</span><span class="orbit-label label-c">??/span></div></div></div>
-      </div><div class="scroll-hint">SCROLL TO DISCOVER <span>??/span></div>
-    </section>
-
-    <section id="agenda" class="section-pad section-dark"><div class="container"><div class="section-heading"><div><p class="eyebrow">01 / THE DAY</p><h2>?????????????/h2></div><p class="section-note">?????????????????????br class="d-none d-md-block" />??????????????????????/p></div><div class="agenda-list">${agenda.map((item, i) => `<div class="agenda-row"><span class="agenda-time">${item[0]}</span><span class="agenda-index">0${i + 1}</span><div><h3>${item[1]}</h3><p>${item[2]}</p></div><span class="agenda-arrow">??/span></div>`).join('')}</div></div></section>
-
-    <section id="speakers" class="section-pad section-cream"><div class="container"><div class="section-heading dark-heading"><div><p class="eyebrow">02 / THE VOICES</p><h2>????????????</h2></div><p class="section-note">??????????????br class="d-none d-md-block" />????????????????????/p></div><div class="row g-4">${speakers.map(s => `<div class="col-sm-6 col-lg-3"><article class="speaker-card"><div class="speaker-avatar ${s.color}">${s.initials}</div><p class="speaker-topic">${s.topic}</p><h3>${s.name}</h3><p class="speaker-role">${s.role}</p><div class="card-link">???????<span>??/span></div></article></div>`).join('')}</div></div></section>
-
-    <section id="info" class="section-pad section-dark"><div class="container"><div class="section-heading"><div><p class="eyebrow">03 / GET HERE</p><h2>?????????<br /><em>????????/em></h2></div></div><div class="row g-0 info-grid"><div class="col-lg-5 map-panel"><div class="map-pattern"><span class="map-pin">??/span><span class="map-road road-one"></span><span class="map-road road-two"></span><span class="map-label">TAIPEI<br /><small>SONGSHAN</small></span></div></div><div class="col-lg-7 info-copy"><div class="info-item"><span class="info-number">01</span><div><h3>????????/h3><p>??????????????????<br />????????4 ???????????10 ???</p></div></div><div class="info-item"><span class="info-number">02</span><div><h3>??????</h3><p>??????????????8 ?????br />??????????????????????</p></div></div><div class="info-item"><span class="info-number">03</span><div><h3>??????</h3><p>???????????? 7 ?????br />?????? Wi-Fi????????????</p></div></div></div></div></div></section>
-
-    <section id="contact" class="section-pad contact-section"><div class="container"><div class="row justify-content-between"><div class="col-lg-5"><p class="eyebrow">04 / YOUR NEXT MOVE</p><h2>??????<br /><em>?????????/em></h2><p class="contact-intro">???????????????????????????????????????????????????/p><div class="contact-details"><span>hello@futuretechforum.tw</span><span>+886 2 2788 2027</span></div></div><div class="col-lg-5 mt-5 mt-lg-0"><form id="signup-form" class="signup-form"><label for="name">??????</label><input id="name" name="name" type="text" placeholder="?????????" required /><label for="email">??????</label><input id="email" name="email" type="email" placeholder="you@example.com" required /><label for="interest">???????????</label><select id="interest" name="interest"><option>AI & ??????</option><option>??????</option><option>??????</option><option>??????</option></select><button class="btn btn-primary w-100 mt-4" type="submit">?????? 2027 FTF <span>??/span></button><p id="form-status" class="form-status" role="status"></p></form></div></div></div></section>
-  </main>
-  <footer class="footer"><div class="container d-flex flex-column flex-md-row justify-content-between gap-3"><div><a class="navbar-brand" href="#top"><span class="brand-mark">??/span> 2027<span class="brand-accent">/</span>FTF</a><p class="footer-copy">The future is not a destination.<br />It?? something we build together.</p></div><div class="footer-right"><div class="footer-links"><a href="#agenda">Agenda</a><a href="#speakers">Speakers</a><a href="#contact">Contact</a><a href="#top">Back to top ??/a></div><small>? 2027 Future Tech Forum. Made for tomorrow.</small></div></div></footer>
-`;
-
-document.querySelector('#signup-form').addEventListener('submit', (event) => { event.preventDefault(); document.querySelector('#form-status').textContent = '??????????????????????????????; event.currentTarget.reset(); });
+<nav class="navbar navbar-expand-lg fixed-top py-3" data-bs-theme="dark"><div class="container"><a class="navbar-brand" href="#top"><span class="brand-mark">??/span> 2027<span class="brand-accent">/</span>FTF</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Open navigation"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navMenu"><div class="navbar-nav ms-auto gap-lg-4 text-center"><a class="nav-link" href="#agenda">Agenda</a><a class="nav-link" href="#speakers">Speakers</a><a class="nav-link" href="#info">Information</a><a class="nav-link" href="#contact">Contact</a></div><a class="btn btn-nav ms-lg-4 mt-3 mt-lg-0" href="#contact">Reserve a seat <span>??/span></a></div></div></nav>
+<main id="top"><section class="hero-section position-relative overflow-hidden"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="grid-lines"></div><div class="container hero-content position-relative"><div class="row align-items-center min-vh-100 py-5"><div class="col-lg-8"><p class="eyebrow"><span class="pulse-dot"></span> TAIPEI ? 18.06.2027 ? IN PERSON</p><h1 class="display-title">Future,<br><em>now.</em></h1><p class="hero-copy">2027 Future Tech Forum brings together the ideas and actions shaping the next decade.<br class="d-none d-md-block">From quantum computing and AI to sustainable cities, let's build the next step.</p><div class="d-flex flex-wrap gap-3"><a href="#contact" class="btn btn-primary btn-lg">Reserve my seat <span>??/span></a><a href="#agenda" class="btn btn-ghost btn-lg">Explore agenda <span>??/span></a></div><div class="hero-meta"><span>??Taipei Music Center</span><span>??09:00 ??18:00</span><span>??800 seats</span></div></div><div class="col-lg-4 d-none d-lg-block"><div class="hero-orbit"><div class="orbit-ring ring-a"></div><div class="orbit-ring ring-b"></div><div class="orbit-core">27<small>FUTURE<br>NOW</small></div><span class="orbit-label label-a">AI</span><span class="orbit-label label-b">Q</span><span class="orbit-label label-c">??/span></div></div></div></div><div class="scroll-hint">SCROLL TO DISCOVER <span>??/span></div></section>
+<section id="agenda" class="section-pad section-dark"><div class="container"><div class="section-heading"><div><p class="eyebrow">01 / THE DAY</p><h2>One day.<br>Infinite possibility.</h2></div><p class="section-note">A full day of cross-disciplinary<br>conversations and fresh thinking.</p></div><div class="agenda-list">${agenda.map((item, i) => `<div class="agenda-row"><span class="agenda-time">${item[0]}</span><span class="agenda-index">0${i + 1}</span><div><h3>${item[1]}</h3><p>${item[2]}</p></div><span class="agenda-arrow">??/span></div>`).join('')}</div></div></section>
+<section id="speakers" class="section-pad section-cream"><div class="container"><div class="section-heading dark-heading"><div><p class="eyebrow">02 / THE VOICES</p><h2>Who moves<br>the future?</h2></div><p class="section-note">Meet the builders, researchers<br>and dreamers going first.</p></div><div class="row g-4">${speakers.map(s => `<div class="col-sm-6 col-lg-3"><article class="speaker-card"><div class="speaker-avatar ${s[4]}">${s[0]}</div><p class="speaker-topic">${s[3]}</p><h3>${s[1]}</h3><p class="speaker-role">${s[2]}</p><div class="card-link">Meet the speaker <span>??/span></div></article></div>`).join('')}</div></div></section>
+<section id="info" class="section-pad section-dark"><div class="container"><div class="section-heading"><div><p class="eyebrow">03 / GET HERE</p><h2>Meet the future<br><em>in the city.</em></h2></div></div><div class="row g-0 info-grid"><div class="col-lg-5 map-panel"><div class="map-pattern"><span class="map-pin">??/span><span class="map-label">TAIPEI<br><small>SONGSHAN</small></span></div></div><div class="col-lg-7 info-copy"><div class="info-item"><span class="info-number">01</span><div><h3>Venue & transport</h3><p>Taipei Music Center, Cultural Cube<br>Exit 4, Kunyang MRT. About 10 minutes on foot.</p></div></div><div class="info-item"><span class="info-number">02</span><div><h3>Stay with us</h3><p>Forum guests receive an exclusive 20% hotel rate.<br>Your booking link arrives with your ticket.</p></div></div><div class="info-item"><span class="info-number">03</span><div><h3>Good to know</h3><p>Digital tickets arrive 7 days before the event.<br>Wi-Fi, lunch and all-day coffee are included.</p></div></div></div></div></div></section>
+<section id="contact" class="section-pad contact-section"><div class="container"><div class="row justify-content-between"><div class="col-lg-5"><p class="eyebrow">04 / YOUR NEXT MOVE</p><h2>Ready to<br><em>move forward?</em></h2><p class="contact-intro">Leave your details to get early-bird tickets and forum updates. Seats are limited. The future will not wait.</p><div class="contact-details"><span>hello@futuretechforum.tw</span><span>+886 2 2788 2027</span></div></div><div class="col-lg-5 mt-5 mt-lg-0"><form id="signup-form" class="signup-form"><label for="name">Your name</label><input id="name" name="name" type="text" placeholder="For example: Alex Chen" required><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" required><label for="interest">Topic of interest</label><select id="interest" name="interest"><option>AI & human-machine systems</option><option>Quantum computing</option><option>Space economy</option><option>Sustainable cities</option></select><button class="btn btn-primary w-100 mt-4" type="submit">Join 2027 FTF <span>??/span></button><p id="form-status" class="form-status" role="status"></p></form></div></div></div></section></main>
+<footer class="footer"><div class="container d-flex flex-column flex-md-row justify-content-between gap-3"><div><a class="navbar-brand" href="#top"><span class="brand-mark">??/span> 2027<span class="brand-accent">/</span>FTF</a><p class="footer-copy">The future is not a destination.<br>It is something we build together.</p></div><div class="footer-right"><div class="footer-links"><a href="#agenda">Agenda</a><a href="#speakers">Speakers</a><a href="#contact">Contact</a><a href="#top">Back to top ??/a></div><small>? 2027 Future Tech Forum. Made for tomorrow.</small></div></div></footer>`;
+document.querySelector('#signup-form').addEventListener('submit', (event) => { event.preventDefault(); document.querySelector('#form-status').textContent = 'Thanks! Early-bird information is on its way.'; event.currentTarget.reset(); });
